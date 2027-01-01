@@ -4,7 +4,7 @@ AgentTape prioritizes coding-agent I/O fidelity, sealed portability, TraceDiff a
 
 ## Supported contract
 
-Published v0.3.0 supports sequential, awaited JSON boundaries on Node 22/24 and explicitly grouped parallel tasks, JSON/byte pull streams and a virtual filesystem port. Strict matching stays default. In-memory `record()` has no journal; SDK `recordFile()` journals completed calls and `verifyFile()` replays from disk. Recovery is inspection-only. Published CLI capture/verification is still in-memory (64 MiB materialized reader cap); opt-in file-backed CLI support and recorded overlay observations are an [v0.4.0 follow-up](docs/upgrade-0.3.md). Deployment means installing packages in a Node application or CI runner. AgentTape is not a sandbox, and frozen replay does not retest changed repository code.
+Published v0.4.0 supports sequential, awaited JSON boundaries on Node 22/24 and explicitly grouped parallel tasks, JSON/byte pull streams and a virtual filesystem port. Strict matching stays default. In-memory `record()` has no journal; SDK `recordFile()` journals completed calls and `verifyFile()` replays from disk. The CLI defaults to in-memory capture/verification (64 MiB materialized reader cap) and supports opt-in `record --file-backed` and `verify --file-backed`, plus inspection-only `recover JOURNAL OUTPUT`. Recovery produces incomplete evidence: it cannot certify a fix or resume effects. Overlay observations are recorded through `new FileOverlay(initialFiles).bind(session)`; see the [v0.4.0 migration guide](docs/upgrade-0.3.md). Deployment means installing packages in a Node application or CI runner. AgentTape is not a sandbox, and frozen replay does not retest changed repository code.
 
 ## Release gates
 
@@ -34,6 +34,6 @@ Check both registry versions and [release evidence](https://github.com/waqas-ras
 
 ## Design work before broader support
 
-Published v0.3.0 retains streaming file integrity/diff, optional sidecars, archives, collected-stream helpers, diagnostics and onboarding. See [the upgrade contract](docs/upgrade-0.2.md). The v0.3.0 SDK provides file-backed SDK replay, inspection-only journal recovery, explicit parallel groups, pull-based JSON/byte streams and a virtual filesystem port. See [release notes](docs/releases/v0.3.0.md). Arbitrary wrapper interleaving, hidden transport framing, effect resumption and host filesystem interception remain outside that contract; do not silently relax these limits.
+Published v0.4.0 retains streaming file integrity/diff, optional sidecars, archives, collected-stream helpers, diagnostics and onboarding. See [the upgrade contract](docs/upgrade-0.3.md). The v0.4.0 SDK provides file-backed SDK replay, inspection-only journal recovery, explicit parallel groups, pull-based JSON/byte streams and a virtual filesystem port. See [release notes](docs/releases/v0.4.0.md). Arbitrary wrapper interleaving, hidden transport framing, effect resumption and host filesystem interception remain outside that contract; do not silently relax these limits.
 
 The 90-day non-goals in README continue to apply. No dashboard, durable runtime, cloud sandbox, gateway, memory service or full eval product is planned in this phase.

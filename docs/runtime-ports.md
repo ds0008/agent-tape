@@ -1,6 +1,6 @@
-# Explicit runtime ports (v0.3.0 SDK)
+# Explicit runtime ports (v0.4.0 SDK)
 
-These helpers ship in published v0.3.0. They wrap existing I/O and do not own an agent loop, install provider SDKs, or create a sandbox.
+These helpers ship in published v0.4.0. They wrap existing I/O and do not own an agent loop, install provider SDKs, or create a sandbox.
 
 ## Independent parallel work
 
@@ -39,9 +39,9 @@ Options: `maxChunks` defaults to 10000; `maxBytes` defaults to 16 MiB of canonic
 
 ## Isolated filesystem port
 
-Published v0.3.0 `new FileOverlay(initialFiles)` exposes direct read/write/remove/list/snapshot methods and bound read/write/remove ports. Direct observation is unrecorded: do not branch on instance methods during replay.
+In published v0.4.0, start with `const fs = new FileOverlay(initialFiles).bind(session)` and await its five operations: `read`, `write`, `remove`, `list` and `snapshot`. All five are recorded filesystem boundaries. `list()` returns sorted paths; `snapshot()` returns binary envelopes keyed by path. Extra observations leave the tape and remain violations even if caught. Previously unrecorded observations require new capture; there is no silent tape migration.
 
-The v0.4.0 follow-up removes all direct instance access, using JavaScript private state; only `bind(session)` is public. Its asynchronous `read`, `write`, `remove`, `list` and `snapshot` ports are filesystem boundaries. `list()` returns sorted paths; `snapshot()` returns binary envelopes keyed by path. Extra observations leave the tape and remain violations even if caught. Previously unrecorded observations require new capture; there is no silent tape migration.
+Migration context: v0.3.0 exposed direct `overlay.read/write/remove/list/snapshot` instance methods whose observations were unrecorded. v0.4.0 removed all direct instance access (state is private); only `bind(session)` is public. Do not branch on the removed direct methods during replay.
 
 Paths are relative POSIX file paths; absolute paths, traversal and directory names are rejected. Reads and writes copy bytes. Writes apply only after successful boundary matching. See [migration](upgrade-0.3.md).
 
